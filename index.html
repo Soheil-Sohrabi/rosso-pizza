@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rosso Pizza: build your own pizza, order in minutes</title>
+  <meta name="description" content="Stone-baked pizza built your way. Add or remove toppings and watch your pizza change, then order pizza, burgers, sides and drinks for delivery.">
+  <meta name="theme-color" content="#fde2e2">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/alkatra.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/style.css">
+  <link rel="canonical" href="https://rosso-pizza-soheil.netlify.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rosso Pizza">
+  <meta property="og:title" content="Rosso Pizza | Website by Soheil Sohrabi">
+  <meta property="og:description" content="Pizza ordering site where you build your own pizza and watch every topping land, with a working trolley.">
+  <meta property="og:url" content="https://rosso-pizza-soheil.netlify.app/">
+  <meta property="og:image" content="https://soheilsohrabi.com/assets/og/rosso-pizza.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rosso Pizza website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rosso Pizza | Website by Soheil Sohrabi">
+  <meta name="twitter:description" content="Pizza ordering site where you build your own pizza and watch every topping land, with a working trolley.">
+  <meta name="twitter:image" content="https://soheilsohrabi.com/assets/og/rosso-pizza.jpg">
+</head>
+<body class="is-loading">
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#d7263d"/><path d="M14.5 21.5Q32 10 49.5 21.5L32 53Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M17.6 24.2Q32 15.6 46.4 24.2" fill="none" stroke="#d7263d" stroke-width="2" stroke-linecap="round" opacity=".35"/><circle cx="27" cy="30" r="3.6" fill="#d7263d"/><circle cx="37.5" cy="30.5" r="3.2" fill="#d7263d"/><circle cx="32" cy="40.5" r="3" fill="#d7263d"/></symbol>
+    <symbol id="trolley" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3.5h2.6l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L21 7.5H6"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </svg>
+
+  <!-- loader: a pizza is made in front of you: dough, sauce, cheese, pepperoni, then the oven glow -->
+  <div class="loader" role="status" aria-label="Loading. Coded and designed by Soheil Sohrabi">
+    <div class="loader__pie" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <circle class="lp-dough" cx="100" cy="100" r="84"/>
+        <circle class="lp-sauce" cx="100" cy="100" r="36" pathLength="1"/>
+        <circle class="lp-cheese" cx="100" cy="100" r="70"/>
+        <g class="lp-pep"><circle cx="78" cy="72" r="11"/><circle cx="124" cy="70" r="10"/><circle cx="70" cy="118" r="10"/><circle cx="118" cy="122" r="11"/><circle cx="100" cy="96" r="9"/></g>
+      </svg>
+    </div>
+    <p class="loader__line" aria-hidden="true"><span>coded</span> <span>&amp;</span> <span>maintained</span> <span>by</span></p>
+    <p class="loader__name" aria-hidden="true">Soheil Sohrabi</p>
+    <div class="loader__bar" aria-hidden="true"><span></span></div>
+  </div>
+
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="logo" href="#top" aria-label="Rosso Pizza home"><svg class="logo__mark" aria-hidden="true"><use href="#mark"/></svg><span>Rosso</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="#wheel">Pizzas</a><a href="#build">Build your own</a><a href="#menu">Menu</a><a href="#visit">Delivery</a>
+      </nav>
+      <button class="cart-btn" type="button" aria-label="Open trolley, 0 items" aria-controls="cart" aria-expanded="false">
+        <svg aria-hidden="true"><use href="#trolley"/></svg><span class="cart-btn__n" aria-hidden="true">0</span><span class="cart-btn__total">£0.00</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero__in">
+        <div class="hero__copy">
+          <p class="eyebrow">Today's special pizza</p>
+          <h1 id="hero-title" class="hero__title">Pepperoni Classic</h1>
+          <p class="hero__desc">Rich tomato sauce, stretchy mozzarella and a full layer of crisp-edged pepperoni.</p>
+          <div class="hero__picks" role="tablist" aria-label="Today's specials"></div>
+          <div class="hero__actions">
+            <a class="link-btn" href="#build" data-customise>Customise order</a>
+            <button class="btn btn--red hero__price" type="button" data-add-special>£12.90</button>
+          </div>
+        </div>
+        <div class="hero__stage">
+          <div class="hero__plate"><img class="hero__pizza" src="/img/pizza/pepperoni.webp" alt="Pepperoni Classic pizza seen from above" width="900" height="900"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wheel" id="wheel" aria-labelledby="wheel-title">
+      <div class="wrap wheel__in">
+        <div class="wheel__copy">
+          <p class="eyebrow">The house pizzas</p>
+          <h2 id="wheel-title">Spin the wheel, pick a pizza</h2>
+          <p class="wheel__name"></p>
+          <p class="wheel__desc"></p>
+          <div class="wheel__row">
+            <button class="round" type="button" data-spin="-1" aria-label="Previous pizza"><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#arrow"/></svg></button>
+            <button class="round" type="button" data-spin="1" aria-label="Next pizza"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button class="btn btn--red wheel__add" type="button"></button>
+          </div>
+        </div>
+        <div class="wheel__stage" aria-hidden="true"><div class="wheel__disc"></div><div class="wheel__ring"></div></div>
+      </div>
+    </section>
+
+    <section class="build" id="build" aria-labelledby="build-title">
+      <div class="wrap build__in">
+        <div class="build__stage">
+          <div class="build__board">
+            <div class="build__pizza" data-size="m" data-crust="classic">
+              <img class="build__base" src="/img/pizza/base.webp" alt="" width="900" height="900">
+              <div class="build__toppings"></div>
+            </div>
+          </div>
+          <p class="build__summary" aria-live="polite"></p>
+        </div>
+        <div class="build__panel">
+          <p class="eyebrow">Build your own</p>
+          <h2 id="build-title">Your pizza, topping by topping</h2>
+          <fieldset class="opt">
+            <legend>Size</legend>
+            <div class="seg" data-group="size">
+              <button type="button" data-v="s">Small <small>10"</small></button><button type="button" data-v="m" aria-pressed="true">Medium <small>12"</small></button><button type="button" data-v="l">Large <small>14"</small></button>
+            </div>
+          </fieldset>
+          <fieldset class="opt">
+            <legend>Crust</legend>
+            <div class="seg" data-group="crust">
+              <button type="button" data-v="thin">Thin</button><button type="button" data-v="classic" aria-pressed="true">Classic</button><button type="button" data-v="stuffed">Stuffed <small>+£2</small></button>
+            </div>
+          </fieldset>
+          <fieldset class="opt">
+            <legend>Toppings <small class="opt__hint">tap to add, tap again for double</small></legend>
+            <div class="tops"></div>
+          </fieldset>
+          <div class="build__foot">
+            <div class="price" aria-live="polite"><span class="price__label">Total</span><span class="price__val">£0.00</span></div>
+            <button class="btn btn--red" type="button" data-add-build><svg aria-hidden="true"><use href="#trolley"/></svg> Add to trolley</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu" id="menu" aria-labelledby="menu-title">
+      <div class="wrap">
+        <div class="menu__head">
+          <div><p class="eyebrow">Everything else</p><h2 id="menu-title">Burgers, sides, drinks and something sweet</h2></div>
+          <div class="tabs" role="tablist" aria-label="Menu sections"></div>
+        </div>
+        <div class="menu__grid" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <div class="wrap visit__in">
+        <div>
+          <p class="eyebrow">Delivery</p>
+          <h2 id="visit-title">Hot to your door in about 30 minutes</h2>
+          <p>Free delivery on orders over £20 within three miles. Open every day from 11:30 to 23:00, last orders at 22:30.</p>
+        </div>
+        <ul class="visit__facts">
+          <li><strong>30 min</strong><span>average delivery</span></li>
+          <li><strong>£20</strong><span>free delivery from</span></li>
+          <li><strong>420°C</strong><span>stone oven</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <a class="logo" href="#top" aria-label="Rosso Pizza home"><svg class="logo__mark" aria-hidden="true"><use href="#mark"/></svg><span>Rosso</span></a>
+      <p class="foot__credit">Designed, coded &amp; maintained by <strong>Soheil Sohrabi</strong></p>
+      <p class="foot__small">A portfolio concept. Food photography from Unsplash. Rosso Pizza is not a real restaurant.</p>
+    </div>
+  </footer>
+
+  <aside class="cart" id="cart" aria-label="Your trolley" aria-hidden="true">
+    <div class="cart__scrim" data-close></div>
+    <div class="cart__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="cart__head"><h2 id="cart-title">Your trolley</h2><button class="round round--ghost" type="button" data-close aria-label="Close trolley"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+      <ul class="cart__list"></ul>
+      <div class="cart__empty"><svg aria-hidden="true"><use href="#trolley"/></svg><p>Your trolley is empty.</p><a class="link-btn" href="#build" data-close>Build a pizza</a></div>
+      <div class="cart__sum">
+        <p><span>Subtotal</span><span data-sub>£0.00</span></p>
+        <p><span>Delivery</span><span data-del>£2.49</span></p>
+        <p class="cart__free"></p>
+        <p class="cart__total"><span>Total</span><span data-total>£0.00</span></p>
+        <button class="btn btn--red btn--wide" type="button" data-checkout>Checkout</button>
+      </div>
+      <div class="cart__done" hidden><svg aria-hidden="true"><use href="#mark"/></svg><h3>Order placed</h3><p>This is a demo, so nothing will arrive. Thanks for trying it.</p></div>
+    </div>
+  </aside>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
